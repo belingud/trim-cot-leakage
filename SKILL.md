@@ -1,6 +1,10 @@
 ---
 name: trim-cot-leakage
 description: Use when auditing or fixing prose that reads like a leaked reasoning transcript — dead citations of design sessions, plans, task codes, or review threads; change narration such as "used to", "no longer", "this PR adds"; reviewer-addressed justifications; control-flow narration; or hedged planning residue in comments, docstrings, docs, or change records.
+version: "0.1.0"
+author: belingud
+source_repo: "https://github.com/belingud/trim-cot-leakage"
+base_dir: trim-cot-leakage
 ---
 
 # Trimming Chain-of-Thought Leakage
