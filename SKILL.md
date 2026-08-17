@@ -4,6 +4,7 @@ description: Use when auditing or fixing prose that reads like a leaked reasonin
 version: "0.1.0"
 author: belingud
 source_repo: "https://github.com/belingud/trim-cot-leakage"
+origin: "https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills/dsh-trim-cot-leakage"
 base_dir: trim-cot-leakage
 ---
 

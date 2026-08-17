@@ -2,6 +2,10 @@
 
 一个用于清理「思维链泄漏」（chain-of-thought leakage）的 Hermes Agent skill：审查并修正读起来像 AI 作者会话记录转写、而非面向代码库当前状态的专业文本——包括死引用（设计会话编号、审计代号、计划阶段标签）、变更叙述（"used to"、"this PR adds"）、写给评审者的话、控制流叙述，以及带推诿意味的计划残留。
 
+## 来源
+
+本 skill 提取自 [DeepSeek Harness 仓库](https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills/dsh-trim-cot-leakage) 中的 `dsh-trim-cot-leakage`，已去除原仓库内部依赖（如 dsh-prose-standard、Agent Notes、oxlint 等），泛化为适用于任意代码库的通用 skill。
+
 ## 使用方法
 
 给 skill 指定一个明确的范围（哪些目录/文件需要审计），它会：
