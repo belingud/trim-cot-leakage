@@ -1,5 +1,7 @@
 # trim-cot-leakage
 
+[English](README.md) | [中文](README.zh-CN.md)
+
 A Hermes Agent skill for trimming chain-of-thought leakage: auditing and fixing prose that reads like a transcript of an AI authoring session rather than repository-facing text — dead citations (design-session ordinals, audit codes, plan-phase labels), change narration ("used to", "this PR adds"), reviewer-addressed justifications, control-flow narration, and hedged planning residue.
 
 ## Origin
