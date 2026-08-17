@@ -1,29 +1,29 @@
 # trim-cot-leakage
 
-一个用于清理「思维链泄漏」（chain-of-thought leakage）的 Hermes Agent skill：审查并修正读起来像 AI 作者会话记录转写、而非面向代码库当前状态的专业文本——包括死引用（设计会话编号、审计代号、计划阶段标签）、变更叙述（"used to"、"this PR adds"）、写给评审者的话、控制流叙述，以及带推诿意味的计划残留。
+A Hermes Agent skill for trimming chain-of-thought leakage: auditing and fixing prose that reads like a transcript of an AI authoring session rather than repository-facing text — dead citations (design-session ordinals, audit codes, plan-phase labels), change narration ("used to", "this PR adds"), reviewer-addressed justifications, control-flow narration, and hedged planning residue.
 
-## 来源
+## Origin
 
-本 skill 提取自 [DeepSeek Harness 仓库](https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills/dsh-trim-cot-leakage) 中的 `dsh-trim-cot-leakage`，已去除原仓库内部依赖（如 dsh-prose-standard、Agent Notes、oxlint 等），泛化为适用于任意代码库的通用 skill。
+Extracted from [`dsh-trim-cot-leakage`](https://github.com/deepseek-ai/deepseek-harness/tree/master/.agents/skills/dsh-trim-cot-leakage) in the DeepSeek Harness repository. Internal dependencies (dsh-prose-standard, Agent Notes, oxlint, etc.) were removed to generalize it into a standalone skill for any codebase.
 
-## 使用方法
+## Usage
 
-给 skill 指定一个明确的范围（哪些目录/文件需要审计），它会：
+Give the skill an explicit scope (which directories/files to audit). It will:
 
-1. **只读审计**：先跑 recall batteries（关键词探针），再对范围内密度最高的散文做无模式通读；
-2. **语义判定**：逐条判断命中项——探针只负责召回，是否泄漏由语义判定，同时执行「保持规则」（issue 引用、压制理由、实测上界等九类保留项）；
-3. **修复**：逐条改写为以 HEAD 为视角的完整命题，删除纯转写残留；删除前先枚举命题，检查过度纠正陷阱；
-4. **验证**：重跑探针（只允许保留项和本 skill 自身文件），确认每条剩余引用在 HEAD 可解析，并跑项目文档/翻译/lint 门禁。
+1. **Audit read-only first**: run the recall batteries (keyword probes), then read the densest prose in scope without a pattern in hand;
+2. **Judge semantically**: the probes over-match by design — every hit is judged semantically, applying the keep rules (issue references, suppression justifications, measured bounds, etc.);
+3. **Fix**: restate each surviving fact as a complete proposition from the repository's vantage at HEAD, delete pure transcript residue; enumerate a passage's propositions before cutting and check the overcorrection traps;
+4. **Verify**: re-run the batteries expecting only sanctioned keeps and this skill's own files; confirm every remaining citation resolves at HEAD; run the project's doc/translation/lint gates for the surfaces touched.
 
-## 注意事项
+## Notes
 
-- 本 skill 是指导原则而非脚本：探针会过度匹配，每条命中都必须人工/模型语义判断。
-- 删除任何内容前，先枚举该段落的命题并对照 references/examples.md 中的过度纠正陷阱。
-- 明确排除代码库不产出的内容（依赖、构建产物、归档记录、录制的 fixtures），以及不可改写的内容。
-- 模型可见的字符串（prompt、工具描述、测试断言里的消息）属于行为，需测试支撑的改动，不要静默改写。
+- This skill is guidance, not a script: probes recall, semantics decide.
+- Enumerate a passage's propositions and check the overcorrection traps in `references/examples.md` before deleting anything.
+- Exclude what the repository does not author or must not rewrite: dependencies, build output, archived records, recorded fixtures/snapshots.
+- Model-visible strings (prompts, tool descriptions, messages asserted in tests) are behavior — flag for a test-backed change instead of silently rewording.
 
-## 文件
+## Files
 
-- `SKILL.md` — 主定义
-- `references/examples.md` — 校准示例（泄漏/修正对照 + 过度纠正陷阱）
-- `references/recall-batteries.md` — 可复制的关键词探针命令
+- `SKILL.md` — the skill definition
+- `references/examples.md` — calibration examples (leaked/fixed pairs + overcorrection traps)
+- `references/recall-batteries.md` — copy-paste keyword probe commands
